@@ -1,0 +1,106 @@
+version: 1
+
+models:
+  - name: stg_csv__state_population
+    description: "Extra information about the state the customer is in"
+    columns:
+      - name: state_id
+        description: "unique ID for state"
+        data_tests:
+          - not_null
+      - name: state_name
+        description: "name of the state"
+        data_tests:
+          - not_null
+          - unique
+      - name: population
+        description: "population in 2024"
+        data_tests: 
+          - not_null
+          - column_greater_than_zero
+  - name: stg_csv__purchases
+    description: "Staging table representing individual transactions, joined with item dimension."
+    columns:
+      - name: transaction_id
+        description: "Unique surrogate key for each transaction."
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "Customer identifier from purchases."
+        tests:
+          - not_null
+      - name: item_id
+        description: "Reference to the item dimension."
+      - name: transaction_amt
+        description: "Purchase amount in USD."
+        tests:
+          - not_null
+          - column_greater_than_zero
+      - name: payment_method
+        description: "Payment method used."
+      - name: discount_used
+        description: "Whether a discount was applied."
+      - name: promo_used
+        description: "Whether a promo code was used."
+      - name: shipping
+        description: "Type of shipping selected."
+      - name: customer_rating
+        description: "Review rating given by customer."
+      - name: update_date
+        description: "Date when the staging model was last updated."
+
+  - name: stg_csv__customer
+    description: "Staging table summarizing customer purchase frequency and total purchases."
+    columns:
+      - name: customer_id
+        description: "Customer identifier."
+        tests:
+          - not_null
+      - name: customer_purchase_frequency
+        description: "How frequently the customer makes purchases."
+      - name: customer_purchases
+        description: "Cumulative purchases made by the customer."
+      - name: update_date
+        description: "Date when the staging model was last updated."
+
+  - name: stg_csv__item
+    description: "Staging table for distinct items (dimension)."
+    columns:
+      - name: item_id
+        description: "Unique surrogate key for the item."
+        tests:
+          - not_null
+          - unique
+      - name: item_name
+        description: "Name of the purchased item."
+      - name: item_category
+        description: "Category the item belongs to."
+      - name: item_season
+        description: "Season for which the item is relevant."
+      - name: item_size
+        description: "Size of the item."
+      - name: item_color
+        description: "Color of the item."
+      - name: update_date
+        description: "Date when the staging model was last updated."
+
+  - name: stg_csv__customer_demog
+    description: "Staging table for customer demographics."
+    columns:
+      - name: customer_id
+        description: "Customer identifier."
+        tests:
+          - not_null
+      - name: age
+        description: "Age of the customer."
+      - name: gender
+        description: "Gender of the customer."
+      - name: customer_location
+        description: "Customer's location."
+      - name: subscription_status
+        description: "Whether the customer has an active subscription."
+      - name: pref_payment
+        description: "Preferred payment method of the customer."
+      - name: update_date
+        description: "Date when the staging model was last updated."

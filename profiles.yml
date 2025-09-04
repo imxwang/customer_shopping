@@ -1,0 +1,6 @@
+customer_shopping:
+  outputs:
+    dev:
+      type: duckdb
+      path: C:\Users\irism\Documents\dbt\mydb.duckdb
+  target: dev

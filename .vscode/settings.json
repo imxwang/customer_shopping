@@ -1,0 +1,11 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "DuckDB",
+            "database": "C:\\Users\\irism\\Documents\\dbt\\mydb.duckdb",
+            "name": "customer_shopping"
+        }
+    ],
+    "sqltools.useNodeRuntime": true
+}

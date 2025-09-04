@@ -1,0 +1,5 @@
+version: 1
+
+seeds:
+  - name: csv__state_population
+  - name: csv__purchases
