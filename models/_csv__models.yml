@@ -18,6 +18,8 @@ models:
         data_tests: 
           - not_null
           - column_greater_than_zero
+  - name: stg_csv__purchases_normalized
+    description: "Normalized staging table with lowercase column names, used as an intermediate step for data cleaning."
   - name: stg_csv__purchases
     description: "Staging table representing individual transactions, joined with item dimension."
     columns:
